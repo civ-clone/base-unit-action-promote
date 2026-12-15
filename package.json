@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-unit-action-promote",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The PromoteUnit action for civ-clone: a unit with a level owed chooses one of the promotions on offer, and the Promote rule that checks the choice and grants it.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/base-unit-action-promote.git",
