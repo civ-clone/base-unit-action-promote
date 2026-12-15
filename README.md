@@ -23,7 +23,8 @@ game that keeps experience (base-unit-experience's `registerExperience`).
   nothing.
 - `promote(unit, choice, game)` checks it all again: the unit is the action's and isn't destroyed, it has a level owed,
   and the choice is on offer now. It grants the promotion through `grantPromotion`, for the cause `choice`, and if a
-  promotion was granted counts the level and runs `PromotionTaken`. So a stale or forged choice does nothing.
+  promotion was granted counts the level and runs `PromotionTaken`. So a stale or forged choice does nothing. That the request comes from the unit's own player is for whoever performs
+  the action: web-renderer's worker acts only on a player's own unit.
 - Choosing neither heals the unit nor ends its turn.
 
 ## For a client

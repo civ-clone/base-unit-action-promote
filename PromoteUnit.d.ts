@@ -8,10 +8,7 @@ import Action from '@civ-clone/core-unit/Action';
  * Choosing neither heals the unit nor ends its turn.
  */
 export declare class PromoteUnit extends Action {
-  /**
-   * Declared as `...args: unknown[]`, as `Action.perform` takes none: `perform(choice)` with a promotion's type name
-   *  or class.
-   */
-  perform(...args: unknown[]): void;
+  /** `perform(choice)`, with a promotion's type name or class. */
+  perform(choice?: unknown): void;
 }
 export default PromoteUnit;

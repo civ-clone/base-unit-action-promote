@@ -12,12 +12,8 @@ const Promote_1 = require("./Rules/Promote");
  * Choosing neither heals the unit nor ends its turn.
  */
 class PromoteUnit extends Action_1.default {
-    /**
-     * Declared as `...args: unknown[]`, as `Action.perform` takes none: `perform(choice)` with a promotion's type name
-     *  or class.
-     */
-    perform(...args) {
-        const [choice] = args;
+    /** `perform(choice)`, with a promotion's type name or class. */
+    perform(choice) {
         if (choice === undefined || choice === null) {
             return;
         }

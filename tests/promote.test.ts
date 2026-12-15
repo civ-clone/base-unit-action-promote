@@ -51,7 +51,7 @@ const promotions = (game: TestGame, unit: Unit) =>
 
 describe('PromoteUnit', (): void => {
   it('should be offered only while a level is owed, with or without moves, and list what may be chosen in order', (): void => {
-    const { game, unit } = setUp(),
+    const { game, other, unit } = setUp(),
       swordsman = unit();
 
     expect(promoteActionOf(swordsman)).to.undefined;
@@ -64,6 +64,10 @@ describe('PromoteUnit', (): void => {
     expect(action).to.be.instanceOf(PromoteUnit);
     expect(targetsOf(game, action)).to.eql(['CombatI', 'Garrison']);
     expect(promotionChoices(swordsman, game)).to.eql([CombatI, Garrison]);
+    // Only on its own tile.
+    expect(
+      swordsman.actions(other).some((action) => action instanceof PromoteUnit)
+    ).to.false;
   });
 
   it('should grant the promotion chosen, count the level and run PromotionTaken, and offer what it leads to', (): void => {
@@ -80,8 +84,14 @@ describe('PromoteUnit', (): void => {
     );
 
     gainExperience(swordsman, 5, 'battle', experienceDependencies(game));
+    swordsman.setDamage(3);
+    swordsman.moves().set(1);
 
     promoteActionOf(swordsman)!.perform('CombatI');
+
+    // Neither heals nor ends the turn.
+    expect(swordsman.damage()).to.equal(3);
+    expect(swordsman.moves().value()).to.equal(1);
 
     expect(promotions(game, swordsman)).to.eql([CombatI]);
     expect(levelsTakenOf(swordsman, experienceDependencies(game))).to.equal(1);
@@ -192,6 +202,5 @@ describe('registerPromote', (): void => {
     expect(defaultGame.rules.get(Promote)).to.eql([]);
     expect(defaultGame.additionalData.getByType(PromoteUnit)).to.eql([]);
     expect(promoteAdditionalData(game)[0].key()).to.equal('targets');
-    expect(Garrison.name).to.equal('Garrison');
   });
 });
